@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "triton-llm-kernels"
+version = "0.1.0"
+description = "Fused OpenAI Triton GPU kernels for LLM inference (Residual+RMSNorm, single-launch GQA NeoX RoPE, tiled online causal softmax, SwiGLU) with exact analytical HBM roofline analysis and live CUDA benchmarking."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Shivangini Chaudhary"}
+]
+keywords = [
+    "triton",
+    "gpu-kernels",
+    "llm-inference",
+    "cuda",
+    "kernel-fusion",
+    "rmsnorm",
+    "rope",
+    "gqa",
+    "online-softmax",
+    "swiglu",
+    "roofline",
+]
+dependencies = [
+    "torch>=2.1.0",
+    "numpy>=1.26.0",
+    "matplotlib>=3.8.0",
+]
+
+[project.optional-dependencies]
+cuda = [
+    "triton>=3.0.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+triton-llm-bench = "triton_llm_kernels.benchmark:main"
+triton-llm-roofline = "triton_llm_kernels.roofline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra -q"

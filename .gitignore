@@ -1,0 +1,31 @@
+# Python bytecode & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments & caches
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.triton/
+
+# Editor / OS / local scratch artifacts
+.DS_Store
+*.swp
+*.swo
+.vscode/
+.idea/
+.agents/
+.gdrive_sync.json
+
+# Local ad-hoc benchmark dumps (keep docs/assets/ tracked)
+results/
+*.prof
+*.nsys-rep
+*.ncu-rep
